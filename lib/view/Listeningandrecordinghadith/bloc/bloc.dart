@@ -2,8 +2,8 @@
 import 'dart:io';
 
 import 'package:alhekmah/service/voice_service.dart';
-import 'package:alhekmah/view/createaccount/bolc/event_voice.dart';
-import 'package:alhekmah/view/createaccount/bolc/state_voice.dart';
+import 'package:alhekmah/view/Listeningandrecordinghadith/bloc/event.dart';
+import 'package:alhekmah/view/Listeningandrecordinghadith/bloc/state.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:permission_handler/permission_handler.dart';
@@ -94,7 +94,7 @@ class VoiceBloc extends Bloc<VoiceEvent, VoiceState> {
         final transcriptId = await voiceService.transcribeAudio(uploadUrl);
         print("Transcription requested, ID: $transcriptId");
 
-        // 💡 التعديل هنا: استدعاء getTranscript بدلاً من transcribeAudio
+        
         final resultText = await voiceService.getTranscript(transcriptId);
         print("Transcription result received: $resultText");
 

@@ -1,13 +1,14 @@
 
-
-import 'package:alhekmah/view/createaccount/bolc/bloc_voice.dart';
-import 'package:alhekmah/view/createaccount/bolc/event_voice.dart';
-import 'package:alhekmah/view/createaccount/bolc/state_voice.dart';
+import 'package:alhekmah/view/Listeningandrecordinghadith/bloc/bloc.dart';
+import 'package:alhekmah/view/Listeningandrecordinghadith/bloc/event.dart';
+import 'package:alhekmah/view/Listeningandrecordinghadith/bloc/state.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 class Repetition1Page extends StatefulWidget {
-  Repetition1Page({super.key});
+
+//  final Map<String, dynamic> hadith;
+ const  Repetition1Page({super.key});
 
   @override
   State<Repetition1Page> createState() => _Repetition1PageState();
@@ -16,9 +17,9 @@ class Repetition1Page extends StatefulWidget {
 class _Repetition1PageState extends State<Repetition1Page> {
   bool showSimilarityResult = false;
 
-  String? resultText; // نص التسجيل المحول
-  double? similarity; // نسبة التشابه
-  bool isRecording = false; // حالة التسجيل
+  String? resultText; 
+  double? similarity; 
+  bool isRecording = false; 
 
   @override
   Widget build(BuildContext context) {
@@ -398,7 +399,12 @@ class _Repetition1PageState extends State<Repetition1Page> {
     voiceBloc.add(StartRecordingEvent());
   }
                   }          ),
-                    _buildNavButton(Icons.arrow_forward_ios, "التالي", () {}),
+                    _buildNavButton(Icons.arrow_forward_ios, "التالي", (
+
+                    ) {
+                      print(similarity);
+                    }
+                    ),
                   ],
                 ),
               ),

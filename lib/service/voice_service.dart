@@ -5,22 +5,20 @@ import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:http/http.dart' as http;
 
 class VoiceService {
-  // استخدام مفتاح API وعنوان URL من ملف .env
+  
   final String apiKey = dotenv.env['APIKEY'] ?? '';
   final String baseUrl = dotenv.env['API_URL'] ?? '';
 
-  /// يرفع ملف الصوت إلى AssemblyAI ويُرجع عنوان URL للتحميل.
+  
   Future<String> uploadAudio(File audioFile) async {
     print("uploadAudio called with file: ${audioFile.path}");
 
     if (!audioFile.existsSync()) {
-      throw Exception("⚠️ ملف الصوت غير موجود بالمسار: ${audioFile.path}");
+      throw Exception(" ملف الصوت غير موجود بالمسار: ${audioFile.path}");
     }
 
     final uri = Uri.parse('$baseUrl/upload');
 
-    // 💡 التعديل الرئيسي: قراءة الملف كبايتات وإرسالها مباشرة في جسم الطلب.
-    // يتم استخدام Content-Type: 'application/octet-stream' ليتوافق مع API.
     final fileBytes = await audioFile.readAsBytes();
 
     final response = await http.post(
@@ -51,7 +49,7 @@ class VoiceService {
     }
   }
 
-  /// يرسل طلب تحويل النص من الصوت إلى AssemblyAI.
+  
   Future<String> transcribeAudio(String uploadUrl) async {
     final uri = Uri.parse('$baseUrl/transcript');
     print("Sending transcription request to $uri with audio_url: $uploadUrl");
@@ -80,12 +78,12 @@ class VoiceService {
     }
   }
 
-  /// يتحقق من حالة التحويل ويجلب النص عند اكتماله.
+  
   Future<String> getTranscript(String transcriptId) async {
     final uri = Uri.parse('$baseUrl/transcript/$transcriptId');
-    // 💡 إضافة مؤشر لعدد المحاولات لتجنب حلقة لا نهائية
+    
     int attempts = 0;
-    const maxAttempts = 30; // محاولة لمدة 60 ثانية (30 * 2 ثانية)
+    const maxAttempts = 30; 
     while (attempts < maxAttempts) {
       final response = await http.get(uri, headers: {'authorization': apiKey});
       if (response.statusCode != 200) {
